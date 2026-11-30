@@ -286,12 +286,14 @@ const POSTS = [
   <h3>Ticket 1: INC-10448, "Access denied on the Accounting shared drive" (P4)</h3>
   <p>Priya, a new Staff Accountant, could sign in to her laptop and Outlook, but got <code>Access is denied</code> on <code>\\\\hph-fs01\\Accounting</code>. She could see a Front Desk folder she didn't need.</p>
   <figure><img src="/images/tickets/INC-10448-shared-drive-access-p1.jpg" alt="Page 1 of ticket INC-10448: the user's submitted request, then my intake and triage notes" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Page 1.</b> What Priya submitted, then my intake and triage.</figcaption></figure>
+  <figure><img src="/images/tickets/INC-10448-shared-drive-access-p2.jpg" alt="Page 2 of ticket INC-10448: troubleshooting steps, root cause, fix, user updates, lessons learned and close-out" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Page 2.</b> Each step with its time, the root cause, the fix and the close-out.</figcaption></figure>
   <p><strong>Root cause:</strong> her account was copied from a Front Desk user, so she had Front Desk groups and no Accounting group. <strong>Fix:</strong> after her manager approved the access, I added her to the Accounting security group, removed the Front Desk groups (least privilege), and had her sign out and back in.</p>
   <p><strong>What I learned:</strong> <code>\\\\hph-fs01\\Accounting</code> is a <em>folder</em> on a file server, not a group. The folder's permissions are given to a security group, and people get access by joining that group. Copying a user to create a new account copies their access too, so check it every time.</p>
   <p><a href="/tickets/INC-10448-shared-drive-access.pdf" target="_blank" rel="noopener">Open the full ticket (PDF)</a></p>
 
   <h3>Ticket 2: INC-10436, "I think I clicked a fake payroll email" (P2)</h3>
   <p>Marcus in HR typed his username and password into a fake payroll login page. Twenty minutes later he got a Duo push he didn't start, and he denied it.</p>
+  <figure><img src="/images/tickets/INC-10436-phishing-click-p1.jpg" alt="Page 1 of ticket INC-10436: the user's report of the fake payroll email, then my intake, identity check and triage" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Page 1.</b> What Marcus reported, how I confirmed it was him, and why it's a P2.</figcaption></figure>
   <figure><img src="/images/tickets/INC-10436-phishing-click-p2.jpg" alt="Page 2 of ticket INC-10436: timed troubleshooting steps, root cause, resolution, escalation to SOC, and lessons learned" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Page 2.</b> Contain first, then investigate, then escalate.</figcaption></figure>
   <p><strong>My first draft was too slow.</strong> I wrote that we "recommended" Marcus change his password and closed the ticket two days later. In a real incident the password is already in the attacker's hands, and the denied Duo push proves they tried to use it. The fix is to contain it right away: force a password reset, sign him out of every session, check the sign-in logs and his mailbox rules, block the sender and link, pull the email from everyone else's inbox, then escalate to the SOC.</p>
   <p><strong>What I learned:</strong> on a security ticket, containment comes before paperwork. Don't verify identity or follow up by email when that email account might be compromised. Use a phone callback. And MFA did its job here: the password was stolen, but the sign-in still failed.</p>
@@ -306,6 +308,21 @@ const POSTS = [
     <li><strong>Escalate</strong> when it's beyond your role, and say why.</li>
     <li><strong>Verify, prevent, close:</strong> confirm with the user and write one lesson that stops it from happening again.</li>
   </ul>
+
+  <h3>Why the write-up matters as much as the fix</h3>
+  <p>A ticket is not done when the issue is fixed. It is done when the next technician can read it and know exactly what happened. The next tech who picks up a repeat issue should not have to start from zero. A clear ticket saves them time, gives the security team an audit trail, and shows the user they were taken care of.</p>
+  <p>That's why every ticket records:</p>
+  <ul>
+    <li>Who the user is and how I confirmed it</li>
+    <li>What I asked and what the impact was</li>
+    <li>Every step with a time stamp and what I saw</li>
+    <li>The root cause in one or two lines</li>
+    <li>Who I escalated to and why</li>
+    <li>What I told the user and when</li>
+    <li>What we should change so it does not happen again</li>
+  </ul>
+  <p>Writing these up also caught my own mistakes. On my first pass, INC-10448's close date didn't match the times in my own steps. A reviewer would catch that, so I fixed it. If it is not in the ticket, it did not happen.</p>
+  <p><strong>Fix the issue, then leave a footprint for the next technician.</strong></p>
     `
   },
   {
@@ -317,7 +334,8 @@ const POSTS = [
     body: `
   <p>When I first set up my domain controller, I treated Active Directory like a junk drawer. I had a catch-all OU, users in random places, and I even created an OU inside another OU by accident. This week I cleaned it up and restructured it the way a real company would. Here's what I did, what I got wrong, and what it means in security terms.</p>
 
-  <figure><img src="/images/ad-structure/AD-structure-chart.jpg" alt="Chart of my Active Directory lab: the domain with Accounting, HR, IT, Sales and Medical OUs, Doctors and Nurses child OUs, users and security groups" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>The structure I ended up with. Domain details are blurred.</figcaption></figure>
+  <figure><img src="/images/ad-structure/AD-structure-chart-labeled.jpg" alt="Chart of my Active Directory lab: the domain with Accounting, HR, IT, Sales and Medical OUs, Doctors and Nurses child OUs, users and security groups" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>The structure I ended up with. Domain details are blurred.</figcaption></figure>
+  <p><em>Every screenshot below has a step number and red arrows, so you can follow along in order. The domain name and my own account are blurred.</em></p>
 
   <h3>The three building blocks, in plain English</h3>
   <p>I kept mixing these up, so I wrote them down:</p>
@@ -328,22 +346,32 @@ const POSTS = [
   </ul>
   <p><strong>The rule I now live by: OUs decide where you sit. Groups decide what you can open.</strong> A person sits in one OU but can be in many groups.</p>
 
-  <h3>My first mistake</h3>
-  <p>I started in PowerShell to list everything in the domain. I typed <code>Get-ADUser</code> on its own, PowerShell asked me for a <code>Filter:</code>, and I answered <code>- Filter*</code>. Red syntax error.</p>
-  <figure><img src="/images/ad-structure/02-mistake-and-fix.jpg" alt="PowerShell showing a syntax error from Get-ADUser with '- Filter*', then the working Get-ADUser -Filter * command" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>The mistake, then the fix, on the same screen.</figcaption></figure>
+  <h3>Step 1: Seeing what I actually had</h3>
+  <p>Before moving anything, I listed every OU in the domain from the Active Directory Module for PowerShell with <code>Get-ADOrganizationalUnit</code>. At the <code>Filter:</code> prompt, <code>*</code> means "all of them."</p>
+  <figure><img src="/images/ad-structure/step1-list-OUs.jpg" alt="Step 1: PowerShell running Get-ADOrganizationalUnit with Filter * and listing the IT OU" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 1.</b> An inventory of every OU before I changed anything.</figcaption></figure>
+
+  <h3>Step 2: My first mistake</h3>
+  <p>Next I listed the users. I typed <code>Get-ADUser</code> on its own, PowerShell asked me for a <code>Filter:</code>, and I answered <code>- Filter*</code>. Red syntax error.</p>
+  <figure><img src="/images/ad-structure/step2-mistake-and-fix.jpg" alt="Step 2: PowerShell showing a syntax error from Get-ADUser with '- Filter*', then the working Get-ADUser -Filter * command" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 2.</b> The mistake, then the fix, on the same screen.</figcaption></figure>
   <p>At the <code>Filter:</code> prompt, PowerShell only wants the filter itself (<code>*</code>), not the parameter name. The fix is one line: <code>Get-ADUser -Filter *</code>, where <code>*</code> means "all users."</p>
 
   <h3>Cleaning up the mess</h3>
   <p>I found a catch-all OU holding users from different departments, an accidental "Doctors/Nurses" OU inside it, and an "Account" group with no real department around it.</p>
   <p><strong>Windows won't let you delete an OU by default.</strong> Every new OU has "Protect object from accidental deletion" turned on. To delete or move one: turn on View &gt; Advanced Features, open the OU's Properties, go to the Object tab, untick the box, and then delete or move it. Turn protection back on for anything you keep.</p>
   <p>I created a proper Accounting OU at the top level, moved the users and the Account group into it, and deleted the old catch-all OU.</p>
-  <figure><img src="/images/ad-structure/10-OU-accounting.jpg" alt="Active Directory Users and Computers showing the Accounting OU with two users and the Account security group" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>Accounting, with its people and its group together.</figcaption></figure>
 
-  <h3>Adding a Medical department, nesting OUs on purpose</h3>
+  <h3>Steps 3 to 5: Adding a Medical department, nesting OUs on purpose</h3>
   <p>This time I nested OUs on purpose: a Medical department with Doctors and Nurses inside it as siblings. My first try put the doctor users straight into Medical instead of a Doctors OU, so I created the OU and used Move. Tip: whatever folder you right-click is where the new object goes.</p>
-  <figure><img src="/images/ad-structure/07-OU-medical.jpg" alt="Medical OU containing the Doctors and Nurses OUs" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>Medical, with Doctors and Nurses as child OUs.</figcaption></figure>
-  <figure><img src="/images/ad-structure/08-OU-medical-doctors.jpg" alt="Doctors OU containing two doctor accounts" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>Doctors. All names are fictional lab accounts.</figcaption></figure>
-  <figure><img src="/images/ad-structure/09-OU-medical-nurses.jpg" alt="Nurses OU containing two nurse accounts" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption>Nurses.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step3-OU-medical.jpg" alt="Step 3: Medical OU containing the Doctors and Nurses OUs" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 3.</b> Medical, with Doctors and Nurses as child OUs.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step4-OU-doctors.jpg" alt="Step 4: Doctors OU containing two doctor accounts" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 4.</b> Doctors. All names are fictional lab accounts.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step5-OU-nurses.jpg" alt="Step 5: Nurses OU containing two nurse accounts" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 5.</b> Nurses.</figcaption></figure>
+
+  <h3>Steps 6 to 9: The rest of the company</h3>
+  <p>Every other department got the same treatment: one OU, its people inside it, and security groups for what they can open.</p>
+  <figure><img src="/images/ad-structure/step6-OU-accounting.jpg" alt="Step 6: Accounting OU with two users and the Account security group" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 6.</b> Accounting, with its people and its group together.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step7-OU-hr.jpg" alt="Step 7: HR OU with one user" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 7.</b> HR. An HR-Staff group is next.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step8-OU-it.jpg" alt="Step 8: IT OU with users and the IT-Admins security group" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 8.</b> IT, with the IT-Admins group. My own lab admin account is blurred.</figcaption></figure>
+  <figure><img src="/images/ad-structure/step9-OU-sales.jpg" alt="Step 9: Sales OU with one user and the Sales and Sales-Staff security groups" style="width:100%;height:auto;border-radius:12px" loading="lazy"><figcaption><b>Step 9.</b> Sales, with its two access groups.</figcaption></figure>
 
   <h3>Why security groups matter</h3>
   <p>Picture a Patient Records folder that every doctor and nurse needs. Without groups, you grant access person by person, and when someone leaves you have to remember every folder they had. That's how access piles up and leaks happen. With groups, you grant access to one group once. New hire? Add them to the group. Someone leaves? Remove them and the access is gone everywhere.</p>
