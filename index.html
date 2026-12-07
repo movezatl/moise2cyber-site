@@ -274,6 +274,85 @@ footer{border-top:3px solid transparent;border-image:var(--grad) 1;padding:1.5re
 ------------------------------------------------------------------- */
 const POSTS = [
   {
+    slug: 'one-year-of-building-movez',
+    title: "One Year of Building MOVEZ",
+    date: '2026-12-07',
+    tag: 'Project',
+    summary: "For about a year I've been building MOVEZ, a free app that helps people find things to do and people to do them with. Here is what it is, why I built it, and what it taught me about security.",
+    body: `
+  <p>For about a year now, I've been building an app called MOVEZ. I've written about parts of it on this blog before as "my new app." Today I want to share the whole story, with its name.</p>
+
+  <h3>What MOVEZ is</h3>
+  <p>MOVEZ is a free app for adults 18 and older. It helps you find things to do and people to do them with.</p>
+  <ul>
+    <li><strong>Join a move.</strong> A move is a plan with a place and a time. You can find moves near you and join one.</li>
+    <li><strong>Post your own.</strong> If you have a plan, you can post it and let others join you.</li>
+    <li><strong>Group chat.</strong> Every move gets a group chat with everyone who is going.</li>
+    <li><strong>Meet new friends.</strong> The goal is to make it easy to meet people near you.</li>
+  </ul>
+  <p>MOVEZ started in Atlanta, and it is built to grow to other cities.</p>
+
+  <h3>Why I built it</h3>
+  <p>I love to travel and try new things, and a lot of the time I do them on my own. I kept wishing there was a simple way to find people who wanted to do the same thing at the same time. That is where MOVEZ came from.</p>
+  <p>Community is key. As we grow up, we lose friends, make new ones, and sometimes grow apart. That does not mean we are supposed to be lonely. MOVEZ helps people find real friends while doing the simple things we love to do.</p>
+
+  <h3>Building it with no coding background</h3>
+  <p>When I started, I had never written code. I learned as I went, and I built MOVEZ with Claude Code as my coding partner. I set clear parameters for what it could and could not change, and I planned out each round of updates before it started. Before launch, people across Georgia and Florida tested the app, and their feedback shaped each update.</p>
+  <p>These are the tools I used:</p>
+  <ul>
+    <li><strong>Claude Code:</strong> to write and fix the code, inside the parameters I set.</li>
+    <li><strong>ChatGPT:</strong> to brainstorm ideas and research questions as they came up.</li>
+    <li><strong>Notion:</strong> to plan the build and track what was done and what was next.</li>
+    <li><strong>Obsidian:</strong> to keep my notes on what I learned along the way.</li>
+    <li><strong>Expo Go:</strong> to build the app and test it on my phone as I went.</li>
+    <li><strong>Supabase:</strong> for the back end, where accounts and app data are stored.</li>
+    <li><strong>Cloudflare:</strong> to protect the app and keep bots out of sign-up.</li>
+    <li><strong>Resend:</strong> to send sign-up and password reset emails from the app's own domain.</li>
+    <li><strong>Apple Developer account:</strong> to publish MOVEZ on the App Store.</li>
+    <li><strong>Google Play:</strong> to publish MOVEZ for Android.</li>
+    <li><strong>Reddit forums:</strong> for answers and advice from other builders when I got stuck.</li>
+  </ul>
+
+  <h3>From paper to launch</h3>
+  <p>Here is the process I followed, step by step.</p>
+  <ol>
+    <li><strong>Brainstorm.</strong> I started with a problem I had myself: wanting people to do things with. I wrote the idea down on paper, along with what the app should do.</li>
+    <li><strong>Research.</strong> I studied apps people already use, what users would need, and the rules Apple and Google set for apps like this.</li>
+    <li><strong>Plan.</strong> I listed the features, decided how to keep users safe and their information private, and chose my tools.</li>
+    <li><strong>Build in small rounds.</strong> I built one piece at a time with Claude Code, and I planned each round before it started.</li>
+    <li><strong>Test and get feedback.</strong> Real people tested the app, and their answers went into a feedback survey. This feedback loop guided every update.</li>
+    <li><strong>Trial and error.</strong> Things broke. Some worked on Android and failed on iPhone. Each time, I found the cause, fixed it, and tested again.</li>
+    <li><strong>Secure it.</strong> Before launch, I checked who could sign up, who could see what, and which accounts should exist.</li>
+    <li><strong>Store review.</strong> I submitted the app to Apple and Google, fixed what their reviewers asked for, and got approved.</li>
+  </ol>
+  <p>It took about a year of building, testing, fixing, and testing again. MOVEZ is now on Google Play and the App Store.</p>
+
+  <h3>What it taught me about security</h3>
+  <p>MOVEZ became my first real place to practice what I studied for Security+. Building it meant I had to decide how access control works for real people.</p>
+  <ul>
+    <li><strong>Verified sign-ups:</strong> new users confirm their email before they can sign in.</li>
+    <li><strong>Bot protection:</strong> a Cloudflare check helps make sure a real person is creating each account.</li>
+    <li><strong>Least privilege:</strong> a person who hosts a move can manage their own move, and nothing else in the app.</li>
+    <li><strong>Clean accounts:</strong> I removed old test accounts before launch, so only accounts with a clear purpose remain.</li>
+  </ul>
+  <p>Each of these is an identity and access management (IAM) idea. It is the same work I am now growing into in my career.</p>
+
+  <h3>What's next</h3>
+  <p>I'm looking to launch MOVEZ by Christmas this year, and I plan to hit the ground running. I'm writing the script for a trailer video now, and I'll be dropping it soon.</p>
+  <p>I've also put a team together:</p>
+  <ul>
+    <li>A social media content creator</li>
+    <li>A cybersecurity project manager</li>
+    <li>Mentors in GRC and tech</li>
+    <li>Ambassadors</li>
+  </ul>
+  <p>MOVEZ is a passion project I took on, and I'm happy to see where it goes.</p>
+
+  <h3>See it for yourself</h3>
+  <p>You can learn more about MOVEZ and download it at <a href="https://movezsocial.com" target="_blank" rel="noopener noreferrer">movezsocial.com</a>. I'll keep sharing what I build and what I learn along the way.</p>
+`
+  },
+  {
     slug: 'help-desk-incident-tickets',
     title: 'Working Help Desk Tickets Like a Real Company: A Phishing Click and a Locked-Out New Hire',
     date: '2026-11-27',
