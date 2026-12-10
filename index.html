@@ -274,6 +274,70 @@ footer{border-top:3px solid transparent;border-image:var(--grad) 1;padding:1.5re
 ------------------------------------------------------------------- */
 const POSTS = [
   {
+    slug: 'movez-email-list-and-a-missing-secret',
+    title: "Adding a Launch Email List to MOVEZ (and the Missing Secret That Broke It)",
+    date: '2026-12-10',
+    tag: 'Project',
+    summary: "I added a \"Stay tuned\" email list to the MOVEZ website before our Christmas launch. The first real sign-up failed with a bot error. Here is why I built it, what went wrong, how I found the cause with logs, and what I took away from it.",
+    body: `
+  <p>MOVEZ launches in Atlanta on 12.25.26. Before launch day, I wanted a simple way for people to say "tell me when it's out." So I added a "Stay tuned" email list to the MOVEZ website. The first time I tested it for real, it failed. Here is the whole story.</p>
+
+  <h3>Why I added this feature</h3>
+  <p>People were finding the MOVEZ website before the app was in the stores. When they left, I had no way to reach them again. An email list fixes that.</p>
+  <ul>
+    <li><strong>Two questions only:</strong> your email and whether you use an iPhone or Android. Nothing else.</li>
+    <li><strong>One useful email on launch day:</strong> on launch day, each person automatically gets one email with the store link for their own phone.</li>
+    <li><strong>Built for retention:</strong> every person on the list is someone who already wants MOVEZ. That makes them the best people to open the app on day one and keep coming back.</li>
+  </ul>
+
+  <h3>How it works</h3>
+  <ol>
+    <li>You enter your email, pick your phone, and tick a box saying you're 18+ and want emails from MOVEZ.</li>
+    <li>A Cloudflare check makes sure a real person is signing up, not a bot.</li>
+    <li>You get one confirm email. You're only added after you tap <strong>Yes, add me</strong>. This is called <strong>double opt-in</strong>.</li>
+    <li>On launch day, the system checks that the store page is really live, then sends each person their link once.</li>
+  </ol>
+
+  <h3>What went wrong</h3>
+  <p>When I signed up for real, I got this message: <em>"We couldn't confirm you're not a bot. Try again."</em> I'm a person, so something was broken.</p>
+  <p>My first guess was that I had copied the wrong secret key from Cloudflare. MOVEZ uses two bot-check widgets, one for the app and one for the website. Mixing them up seemed likely. But guessing wasn't getting me anywhere.</p>
+
+  <h3>How I fixed it</h3>
+  <ol>
+    <li><strong>I added logging.</strong> I updated the server code to write down <em>why</em> it refused a sign-up: Cloudflare's error code, or a note if a setting was missing. It does not log anyone's email or personal data.</li>
+    <li><strong>I sent a test request with a fake token.</strong> That let me check the server without filling out the form on my phone again and again.</li>
+    <li><strong>I read the log.</strong> It said plainly: <code>TURNSTILE_SECRET_KEY is not set</code>. The secret key had never been saved in Supabase. I thought I had saved it, but the save never went through.</li>
+    <li><strong>I checked the settings page myself.</strong> The list only showed two other secrets. That confirmed what the log said.</li>
+    <li><strong>I saved the secret again and verified it.</strong> I sent the fake token again. This time Cloudflare only rejected the fake token itself, which means the real secret key was working.</li>
+    <li><strong>I ran the real test.</strong> I signed up on my phone, got the confirm email, tapped the link, and showed up in the list as <strong>confirmed</strong>.</li>
+  </ol>
+  <p>The lesson: when something fails, find a way to see the real reason. One log line saved me from guessing for hours.</p>
+
+  <h3>Why this is good IT and security practice</h3>
+  <ul>
+    <li><strong>Secrets management:</strong> the secret key lives only in the server's secret settings. It is never in the code, in GitHub, or in a chat. That is also why it was easy to miss when it wasn't saved.</li>
+    <li><strong>Consent and privacy:</strong> double opt-in means nobody can sign up someone else. The privacy policy explains what's kept and for how long. Every email has an unsubscribe link.</li>
+    <li><strong>Least privilege:</strong> the website can't read the list directly. Only the server can add people, and only the MOVEZ team can see the list.</li>
+    <li><strong>Bot and abuse protection:</strong> a Cloudflare check on every sign-up, plus limits on how many sign-ups can come from one network or one email.</li>
+    <li><strong>Data minimization:</strong> only two questions. The network address is scrambled and used just for the limits, never stored as-is. Unconfirmed sign-ups are deleted after 7 days.</li>
+    <li><strong>Logging without personal data:</strong> the logs say what failed, not who it was.</li>
+    <li><strong>Audit trail:</strong> every step is recorded, from signed up to email sent, confirmed, or unsubscribed. So I can always answer "what happened to this sign-up?"</li>
+    <li><strong>Change control:</strong> before anything went live, the change was reviewed for legal, privacy, and security risks.</li>
+  </ul>
+
+  <h3>What I'm gaining from this</h3>
+  <ul>
+    <li><strong>Troubleshooting with evidence:</strong> I went from "it says I'm a bot" to the exact cause by reading logs, not by guessing. That is the same method I use on help desk tickets.</li>
+    <li><strong>Real IAM and GRC experience:</strong> consent, access control, data retention, and secrets are things I study. Now I've put them into practice in a live product.</li>
+    <li><strong>Hands-on cloud tools:</strong> Supabase for the database and server code, Cloudflare for bot protection, Resend for email, and Netlify for the website.</li>
+    <li><strong>A real launch asset:</strong> MOVEZ now has a list of people who asked to hear from us on launch day.</li>
+  </ul>
+
+  <h3>Join the list</h3>
+  <p>Want the MOVEZ link for your phone on launch day? Sign up at <a href="https://movezsocial.com/ig" target="_blank" rel="noopener noreferrer">movezsocial.com/ig</a>.</p>
+`
+  },
+  {
     slug: 'one-year-of-building-movez',
     title: "One Year of Building MOVEZ",
     date: '2026-12-07',
