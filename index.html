@@ -394,7 +394,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li><strong>DNS:</strong> the network's phone book. It turns names like <code>fileserver.northwind.local</code> into IP addresses.</li>
   </ul>
   <p>Two commands that help check the basics on a Windows computer:</p>
-  <div class="diagram"><pre class="tree">ipconfig /all              (shows my IP, gateway, DNS server and DHCP lease)
+  <div class="diagram"><pre class="tree">ipconfig /all              (shows the IP address, gateway, DNS server and DHCP lease)
 nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
   <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
 
@@ -416,7 +416,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li><strong>Identity is the center of everything.</strong> Accounts, groups and passwords decide who can reach what. That's why I'm drawn to identity and access management.</li>
     <li><strong>Small details have big effects.</strong> An account in the wrong OU, a missing group or a wrong DNS setting can stop someone from working.</li>
     <li><strong>Security is part of routine work.</strong> Verifying identity before a reset, removing old access and checking backups are security tasks, even when they feel like support tasks.</li>
-    <li><strong>Write it down.</strong> Notes and clear records help the next person and help me learn faster.</li>
+    <li><strong>Write it down.</strong> Notes and clear records help the next person, and they help me remember what I learned.</li>
     <li><strong>Ask questions.</strong> I came into IT with no background. Asking why something is set up a certain way helps me learn faster.</li>
   </ul>
 
