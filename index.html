@@ -393,7 +393,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li><strong>DHCP:</strong> the service that hands out dynamic IP addresses. It gives each device an address for a set time called a <strong>lease</strong>, plus the gateway and DNS server to use. The exchange goes Discover, Offer, Request, Acknowledge (DORA).</li>
     <li><strong>DNS:</strong> the network's phone book. It turns names like <code>fileserver.northwind.local</code> into IP addresses.</li>
   </ul>
-  <p>Two commands I use to check the basics:</p>
+  <p>Two commands that help check the basics on a Windows computer:</p>
   <div class="diagram"><pre class="tree">ipconfig /all              (shows my IP, gateway, DNS server and DHCP lease)
 nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
   <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
@@ -417,7 +417,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li><strong>Small details have big effects.</strong> An account in the wrong OU, a missing group or a wrong DNS setting can stop someone from working.</li>
     <li><strong>Security is part of routine work.</strong> Verifying identity before a reset, removing old access and checking backups are security tasks, even when they feel like support tasks.</li>
     <li><strong>Write it down.</strong> Notes and clear records help the next person and help me learn faster.</li>
-    <li><strong>Ask questions.</strong> I came into IT with no background. Asking "why is it set up this way?" has taught me more than any single video.</li>
+    <li><strong>Ask questions.</strong> I came into IT with no background. Asking why something is set up a certain way helps me learn faster.</li>
   </ul>
 
   <h3>Skills I'm still building</h3>
@@ -432,7 +432,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
   <p>I practice a lot of this in my own <a href="https://github.com/movezatl/ad-iam-homelab" target="_blank" rel="noopener noreferrer">Active Directory home lab</a>, where I can build, break and fix things safely.</p>
 
   <h3>Where this is taking me</h3>
-  <p>A year ago, I didn't know what a domain controller was. Now I'm learning how accounts, devices, networks and backups work together to keep a business running. Systems administration is giving me the foundation I need for my next goal, which is identity and access management.</p>
+  <p>Not long ago, I didn't know what a domain controller was. Now I'm learning how accounts, devices, networks and backups work together to keep a business running. Systems administration is giving me the foundation I need for my next goal, which is identity and access management.</p>
   <p>I'll keep documenting what I learn here. If you're starting out in IT too, I hope these notes make the big picture a little clearer.</p>
     `
   },
