@@ -316,7 +316,7 @@ const POSTS = [
     <li><strong>Domain join:</strong> connecting a computer to the domain so employees can sign in with their company account and the computer follows company policy.</li>
     <li><strong>Group Policy:</strong> rules pushed from AD to users and computers, like password rules or screen lock timers.</li>
   </ul>
-  <p>Here is what creating a user looks like in PowerShell, using the made-up company:</p>
+  <p>Here is how an admin could create a user with PowerShell at the made-up company. The commands in this post are study examples I'm learning from. I haven't run them myself yet.</p>
   <div class="diagram"><pre class="tree">New-ADUser -Name "Jordan Ellis" -SamAccountName "jellis" \`
   -UserPrincipalName "jellis@northwind.local" \`
   -Path "OU=Sales,OU=Staff,DC=northwind,DC=local" \`
@@ -393,7 +393,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li><strong>DHCP:</strong> the service that hands out dynamic IP addresses. It gives each device an address for a set time called a <strong>lease</strong>, plus the gateway and DNS server to use. The exchange goes Discover, Offer, Request, Acknowledge (DORA).</li>
     <li><strong>DNS:</strong> the network's phone book. It turns names like <code>fileserver.northwind.local</code> into IP addresses.</li>
   </ul>
-  <p>Two commands that help check the basics on a Windows computer:</p>
+  <p>Two Windows commands I'm learning, which admins use to check these basics:</p>
   <div class="diagram"><pre class="tree">ipconfig /all              (shows the IP address, gateway, DNS server and DHCP lease)
 nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
   <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
@@ -422,14 +422,14 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
 
   <h3>Skills I'm still building</h3>
   <ul>
-    <li><strong>PowerShell:</strong> moving from single commands to scripts that handle repeat work, like onboarding and access reviews.</li>
+    <li><strong>PowerShell:</strong> I'm just getting started. My goal is to go from reading commands like the ones in this post, to running them in a lab, to writing scripts that handle repeat work like onboarding and access reviews.</li>
     <li><strong>Microsoft Entra ID and hybrid identity:</strong> how on-premises AD and the cloud stay in sync, plus conditional access.</li>
     <li><strong>Group Policy:</strong> building and troubleshooting policies.</li>
     <li><strong>Backup and recovery:</strong> reading backup logs with more confidence and understanding restores from start to finish.</li>
-    <li><strong>Networking:</strong> continuing Network+ and getting faster at tracing DHCP and DNS problems.</li>
+    <li><strong>Networking:</strong> continuing Network+ and learning how to trace DHCP and DNS problems step by step.</li>
     <li><strong>Device management:</strong> learning how tools like Intune automate workstation setup.</li>
   </ul>
-  <p>I practice a lot of this in my own <a href="https://github.com/movezatl/ad-iam-homelab" target="_blank" rel="noopener noreferrer">Active Directory home lab</a>, where I can build, break and fix things safely.</p>
+  <p>I'm also building my own <a href="https://github.com/movezatl/ad-iam-homelab" target="_blank" rel="noopener noreferrer">Active Directory home lab</a>, which I document on GitHub. It gives me a safe place to practice these skills.</p>
 
   <h3>Where this is taking me</h3>
   <p>Not long ago, I didn't know what a domain controller was. Now I'm learning how accounts, devices, networks and backups work together to keep a business running. Systems administration is giving me the foundation I need for my next goal, which is identity and access management.</p>
