@@ -274,6 +274,169 @@ footer{border-top:3px solid transparent;border-image:var(--grad) 1;padding:1.5re
 ------------------------------------------------------------------- */
 const POSTS = [
   {
+    slug: 'my-journey-into-systems-administration',
+    title: "My Journey Into Systems Administration: Understanding Corporate IT Infrastructure",
+    date: '2026-12-13',
+    tag: 'Systems admin',
+    summary: "I'm working in a hybrid junior systems administrator and IT support role, and I'm learning how a company's IT really runs. Here is what I'm learning about Microsoft 365, Active Directory, provisioning, permissions, passwords, backups, workstations and networking, explained with a made-up company.",
+    body: `
+  <p>Studying for Security+ taught me how systems should be protected. Working in IT is teaching me how those systems actually run day to day. Right now I'm in a hybrid role that mixes junior systems administration with IT support, and I'm working toward a full Systems Administrator career.</p>
+  <p>This post is my notes on the core pieces of corporate IT I'm learning. I want to explain each one in plain words, show why it matters to a business, and show how the pieces connect to each other.</p>
+  <p><em>Every example in this post uses a made-up company called <strong>Northwind Supply</strong>, with a made-up domain (<code>northwind.local</code>), made-up people, and private practice IP addresses. Nothing here comes from my workplace.</em></p>
+
+  <h3>What a Systems Administrator does</h3>
+  <p>A Systems Administrator (often called a sysadmin) keeps a company's technology running, secure and ready for the people who use it. Most of the job falls into a few buckets:</p>
+  <ul>
+    <li><strong>Identity:</strong> creating accounts, giving the right access, and removing access when people leave.</li>
+    <li><strong>Endpoints:</strong> getting computers ready for employees and keeping them updated.</li>
+    <li><strong>Services:</strong> email, file sharing, collaboration tools and the servers behind them.</li>
+    <li><strong>Protection:</strong> backups, permissions and account security.</li>
+    <li><strong>Support:</strong> fixing problems and writing down what was done.</li>
+  </ul>
+  <p>The eight areas below all fit into those buckets.</p>
+
+  <h3>1. Microsoft 365 administration</h3>
+  <p>Microsoft 365 is the set of cloud tools many companies run on: Outlook email, Teams, OneDrive, SharePoint and the Office apps. A company's Microsoft 365 setup is called a <strong>tenant</strong>. Admins manage it from the Microsoft 365 admin center, and user identities live in <strong>Microsoft Entra ID</strong> (formerly Azure Active Directory).</p>
+  <p>Day to day, Microsoft 365 administration looks like this:</p>
+  <ul>
+    <li><strong>User accounts:</strong> creating, updating and disabling employee accounts.</li>
+    <li><strong>Licenses:</strong> a user can't open Outlook or Teams until a license is assigned to them. Licenses cost money, so unused ones should be removed.</li>
+    <li><strong>Teams:</strong> getting people into the right teams and channels so they can work together from day one.</li>
+    <li><strong>Access:</strong> controlling who can open which mailboxes, sites and files.</li>
+  </ul>
+  <p><strong>Why it matters:</strong> for most employees, Microsoft 365 <em>is</em> their workday. If their account or license isn't right, they can't email, meet or find their files.</p>
+  <p><strong>How it connects:</strong> many companies run Active Directory on their own servers and sync those accounts up to Microsoft 365. That setup is called <strong>hybrid identity</strong>. It means one change in Active Directory can show up in the cloud, which is why the next section matters so much.</p>
+
+  <h3>2. Active Directory</h3>
+  <p>Active Directory (AD) is Microsoft's directory service. Think of it as the company's phone book and security guard in one. It keeps a list of every user, computer and group, and it checks who is allowed to sign in and what they can reach. The servers that run it are called <strong>domain controllers</strong>.</p>
+  <p>A few terms that clicked for me:</p>
+  <ul>
+    <li><strong>Domain:</strong> the boundary that holds all of a company's accounts and computers, like <code>northwind.local</code>.</li>
+    <li><strong>Organizational units (OUs):</strong> folders inside the directory used to organize users and computers, usually by department or location. Policies can be applied to an OU, so where an account lives matters.</li>
+    <li><strong>Domain join:</strong> connecting a computer to the domain so employees can sign in with their company account and the computer follows company policy.</li>
+    <li><strong>Group Policy:</strong> rules pushed from AD to users and computers, like password rules or screen lock timers.</li>
+  </ul>
+  <p>Here is what creating a user looks like in PowerShell, using the made-up company:</p>
+  <div class="diagram"><pre class="tree">New-ADUser -Name "Jordan Ellis" -SamAccountName "jellis" \`
+  -UserPrincipalName "jellis@northwind.local" \`
+  -Path "OU=Sales,OU=Staff,DC=northwind,DC=local" \`
+  -AccountPassword (Read-Host -AsSecureString "Temporary password") \`
+  -ChangePasswordAtLogon $true -Enabled $true</pre></div>
+  <p>The <code>-Path</code> part puts Jordan in the Sales OU, and <code>-ChangePasswordAtLogon</code> makes sure only Jordan knows the final password.</p>
+  <p><strong>Why it matters:</strong> AD is the source of truth for "who is this person and what can they do." If it's messy, access gets messy too.</p>
+
+  <h3>3. User provisioning</h3>
+  <p><strong>Provisioning</strong> means setting someone up with everything they need to do their job. <strong>Deprovisioning</strong> is the reverse. In identity work, this whole cycle is called <strong>joiner, mover, leaver</strong>:</p>
+  <ul>
+    <li><strong>Joiner:</strong> a new hire gets an account, a license, group memberships, an email address and a computer.</li>
+    <li><strong>Mover:</strong> someone changes roles. They get the new access they need, and the old access gets removed.</li>
+    <li><strong>Leaver:</strong> someone leaves. Their account is disabled, their sessions are signed out, and their access is removed the same day.</li>
+  </ul>
+  <p><strong>Why it matters:</strong> a slow joiner process means a new hire sits on day one with nothing to do. A slow leaver process is a security risk, because an old account that still works is an open door. The mover step is the one people forget most, and it's how employees end up with years of access they no longer need.</p>
+
+  <h3>4. Security groups and permissions</h3>
+  <p>Instead of giving access to people one at a time, companies give access to <strong>security groups</strong>, then put people in the groups. At Northwind Supply, it might look like this:</p>
+  <ul>
+    <li>The Sales shared folder gives access to a group called <code>SG-Sales-Share</code>.</li>
+    <li>Jordan joins Sales, so Jordan is added to <code>SG-Sales-Share</code>.</li>
+    <li>If Jordan moves to Marketing, Jordan is removed from that group and added to the Marketing one.</li>
+  </ul>
+  <div class="diagram"><pre class="tree">Add-ADGroupMember -Identity "SG-Sales-Share" -Members "jellis"</pre></div>
+  <p>This is <strong>role-based access control (RBAC)</strong>. It ties straight to the <strong>principle of least privilege</strong>: give people only the access their job needs, and nothing extra.</p>
+  <p><strong>Why it matters:</strong> groups make access easy to grant, easy to remove, and easy to review. If someone asks "who can open the Finance folder?", the answer is one group list, not a hunt through hundreds of folders.</p>
+
+  <h3>5. Password administration</h3>
+  <p>Password resets and account lockouts are some of the most common IT requests. They look simple, but each one is a security moment.</p>
+  <ul>
+    <li><strong>Verify identity first:</strong> before resetting anything, confirm the person is really who they say they are. Attackers call help desks pretending to be employees.</li>
+    <li><strong>Locked out vs. wrong password:</strong> a locked account usually means too many failed tries. That can be a user who forgot, an old password saved on their phone, or someone guessing.</li>
+    <li><strong>Temporary passwords:</strong> set one that must be changed at next sign-in, so IT never knows the user's real password.</li>
+    <li><strong>MFA:</strong> multi-factor authentication means a stolen password alone isn't enough to get in.</li>
+  </ul>
+  <div class="diagram"><pre class="tree">Unlock-ADAccount -Identity "jellis"
+Set-ADAccountPassword -Identity "jellis" -Reset -NewPassword (Read-Host -AsSecureString "Temporary password")
+Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
+  <p><strong>Why it matters:</strong> this is where IT support and security meet. <strong>Authentication</strong> is proving who you are. <strong>Authorization</strong> is what you're allowed to do once you're in. A password reset touches the first one, and groups control the second.</p>
+
+  <h3>6. Backup administration</h3>
+  <p>A backup is a saved copy of data that you can restore if something goes wrong: a deleted file, a failed server or ransomware. Companies use backup software to run this on a schedule. One well-known tool is <strong>Veeam Backup &amp; Replication</strong>, which backs up servers and virtual machines.</p>
+  <p>Terms I'm learning:</p>
+  <ul>
+    <li><strong>Backup job:</strong> a set of machines and a schedule for backing them up.</li>
+    <li><strong>Restore point:</strong> a saved copy from a certain moment you can roll back to.</li>
+    <li><strong>Repository:</strong> where the backup copies are stored.</li>
+    <li><strong>Retention:</strong> how long old restore points are kept.</li>
+    <li><strong>The 3-2-1 rule:</strong> keep 3 copies of data, on 2 kinds of storage, with 1 copy offsite.</li>
+  </ul>
+  <p>Monitoring backups means reading the job results every day. A job ends as <strong>Success</strong>, <strong>Warning</strong> or <strong>Failed</strong>. When one fails, the logs tell you why. In general, common causes include a storage location that ran out of space, saved credentials that expired, a machine that was offline, or a network problem during the backup window.</p>
+  <p><strong>Why it matters:</strong> a backup you never checked is a guess. A backup only counts if you can restore from it, which is why testing restores is part of the job too.</p>
+
+  <h3>7. Workstation provisioning</h3>
+  <p>Workstation provisioning is getting a computer ready for an employee. For a new hire at Northwind Supply, the steps might look like this:</p>
+  <ol>
+    <li>Give the computer a name that follows the company's naming pattern, like <code>NW-LT-0142</code> (laptop number 142).</li>
+    <li>Install Windows updates.</li>
+    <li>Join it to the domain so the company account works and policies apply.</li>
+    <li>Install the apps the role needs, like Microsoft 365 apps and security software.</li>
+    <li>Turn on disk encryption, like BitLocker, so a lost laptop doesn't mean lost data.</li>
+    <li>Have the user sign in, then check that email, Teams and shared folders all open.</li>
+  </ol>
+  <p>Many companies also use tools like Microsoft Intune to set up and manage computers automatically, even when they're shipped straight to a remote worker.</p>
+  <p><strong>Why it matters:</strong> a well-prepared computer means a new hire is working on day one. It also means every computer starts out secure and the same, which makes problems easier to fix later.</p>
+
+  <h3>8. Networking fundamentals</h3>
+  <p>None of the above works unless computers can find and talk to each other. These are the basics I'm studying now as I work through Network+.</p>
+  <ul>
+    <li><strong>IP address:</strong> a computer's address on the network, like <code>192.168.10.25</code>.</li>
+    <li><strong>Dynamic IP:</strong> handed out automatically and can change. Most laptops and phones use this.</li>
+    <li><strong>Static IP:</strong> set by hand and stays the same. Servers, printers and network gear usually get static addresses, because other devices need to find them in the same place every time.</li>
+    <li><strong>DHCP:</strong> the service that hands out dynamic IP addresses. It gives each device an address for a set time called a <strong>lease</strong>, plus the gateway and DNS server to use. The exchange goes Discover, Offer, Request, Acknowledge (DORA).</li>
+    <li><strong>DNS:</strong> the network's phone book. It turns names like <code>fileserver.northwind.local</code> into IP addresses.</li>
+  </ul>
+  <p>Two commands I use to check the basics:</p>
+  <div class="diagram"><pre class="tree">ipconfig /all              (shows my IP, gateway, DNS server and DHCP lease)
+nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
+  <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
+
+  <h3>How the pieces fit together</h3>
+  <p>Here is one new hire at Northwind Supply, start to finish:</p>
+  <ol>
+    <li>HR says Jordan starts Monday in Sales. That kicks off <strong>provisioning</strong>.</li>
+    <li>Jordan's account is created in <strong>Active Directory</strong> in the Sales OU.</li>
+    <li>The account syncs to <strong>Microsoft 365</strong>, gets a license, and is added to the Sales team in Teams.</li>
+    <li>Jordan is added to <strong>security groups</strong> that give access to the Sales folder, and nothing more.</li>
+    <li>A laptop is <strong>provisioned</strong>: named, updated, encrypted and joined to the domain, which only works because <strong>DHCP</strong> gave it an address and <strong>DNS</strong> pointed it to a domain controller.</li>
+    <li>Jordan signs in with a temporary <strong>password</strong> and sets up MFA.</li>
+    <li>Jordan's files are now covered by the company's <strong>backups</strong>.</li>
+  </ol>
+  <p>Seeing it as one flow helped me more than learning each tool on its own. Every piece depends on the one before it.</p>
+
+  <h3>What I've learned so far</h3>
+  <ul>
+    <li><strong>Identity is the center of everything.</strong> Accounts, groups and passwords decide who can reach what. That's why I'm drawn to identity and access management.</li>
+    <li><strong>Small details have big effects.</strong> An account in the wrong OU, a missing group or a wrong DNS setting can stop someone from working.</li>
+    <li><strong>Security is part of routine work.</strong> Verifying identity before a reset, removing old access and checking backups are security tasks, even when they feel like support tasks.</li>
+    <li><strong>Write it down.</strong> Notes and clear records help the next person and help me learn faster.</li>
+    <li><strong>Ask questions.</strong> I came into IT with no background. Asking "why is it set up this way?" has taught me more than any single video.</li>
+  </ul>
+
+  <h3>Skills I'm still building</h3>
+  <ul>
+    <li><strong>PowerShell:</strong> moving from single commands to scripts that handle repeat work, like onboarding and access reviews.</li>
+    <li><strong>Microsoft Entra ID and hybrid identity:</strong> how on-premises AD and the cloud stay in sync, plus conditional access.</li>
+    <li><strong>Group Policy:</strong> building and troubleshooting policies.</li>
+    <li><strong>Backup and recovery:</strong> reading backup logs with more confidence and understanding restores from start to finish.</li>
+    <li><strong>Networking:</strong> continuing Network+ and getting faster at tracing DHCP and DNS problems.</li>
+    <li><strong>Device management:</strong> learning how tools like Intune automate workstation setup.</li>
+  </ul>
+  <p>I practice a lot of this in my own <a href="https://github.com/movezatl/ad-iam-homelab" target="_blank" rel="noopener noreferrer">Active Directory home lab</a>, where I can build, break and fix things safely.</p>
+
+  <h3>Where this is taking me</h3>
+  <p>A year ago, I didn't know what a domain controller was. Now I'm learning how accounts, devices, networks and backups work together to keep a business running. Systems administration is giving me the foundation I need for my next goal, which is identity and access management.</p>
+  <p>I'll keep documenting what I learn here. If you're starting out in IT too, I hope these notes make the big picture a little clearer.</p>
+    `
+  },
+  {
     slug: 'movez-email-list-and-a-missing-secret',
     title: "Adding a Launch Email List to MOVEZ (and the Missing Secret That Broke It)",
     date: '2026-12-10',
