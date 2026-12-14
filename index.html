@@ -130,6 +130,7 @@ a{color:inherit}
 .prose h4{font:650 1.12rem var(--display);letter-spacing:-.005em;margin:1.6rem 0 .5rem}
 .prose ol{padding-left:1.4rem;margin:0 0 1.25rem}
 .prose{overflow-wrap:anywhere}
+.prose mark{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--signal) 50%,transparent) 50%);color:inherit;padding:0 .12em;border-radius:2px}
 .prose code{font:500 .85em ui-monospace,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--cobalt) 12%,transparent);padding:.08em .38em;border-radius:5px}
 .prose pre.tree{margin:0;overflow-x:auto;font:400 .88rem/1.7 ui-monospace,Menlo,Consolas,monospace}
 .prose .scroll{overflow-x:auto;margin:1.2rem 0 1.5rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -300,12 +301,12 @@ const POSTS = [
   <p>Day to day, Microsoft 365 administration looks like this:</p>
   <ul>
     <li><strong>User accounts:</strong> creating, updating and disabling employee accounts.</li>
-    <li><strong>Licenses:</strong> a user can't open Outlook or Teams until a license is assigned to them. Licenses cost money, so unused ones should be removed.</li>
+    <li><strong>Licenses:</strong> <mark>a user can't open Outlook or Teams until a license is assigned to them</mark>. Licenses cost money, so unused ones should be removed.</li>
     <li><strong>Teams:</strong> getting people into the right teams and channels so they can work together from day one.</li>
     <li><strong>Access:</strong> controlling who can open which mailboxes, sites and files.</li>
   </ul>
   <p><strong>Why it matters:</strong> for most employees, Microsoft 365 <em>is</em> their workday. If their account or license isn't right, they can't email, meet or find their files.</p>
-  <p><strong>How it connects:</strong> many companies run Active Directory on their own servers and sync those accounts up to Microsoft 365. That setup is called <strong>hybrid identity</strong>. It means one change in Active Directory can show up in the cloud, which is why the next section matters so much.</p>
+  <p><strong>How it connects:</strong> many companies run Active Directory on their own servers and sync those accounts up to Microsoft 365. That setup is called <strong>hybrid identity</strong>. It means <mark>one change in Active Directory can show up in the cloud</mark>, which is why the next section matters so much.</p>
 
   <h3>2. Active Directory</h3>
   <p>Active Directory (AD) is Microsoft's directory service. Think of it as the company's phone book and security guard in one. It keeps a list of every user, computer and group, and it checks who is allowed to sign in and what they can reach. The servers that run it are called <strong>domain controllers</strong>.</p>
@@ -323,7 +324,7 @@ const POSTS = [
   -AccountPassword (Read-Host -AsSecureString "Temporary password") \`
   -ChangePasswordAtLogon $true -Enabled $true</pre></div>
   <p>The <code>-Path</code> part puts Jordan in the Sales OU, and <code>-ChangePasswordAtLogon</code> makes sure only Jordan knows the final password.</p>
-  <p><strong>Why it matters:</strong> AD is the source of truth for "who is this person and what can they do." If it's messy, access gets messy too.</p>
+  <p><strong>Why it matters:</strong> <mark>AD is the source of truth for "who is this person and what can they do."</mark> If it's messy, access gets messy too.</p>
 
   <h3>3. User provisioning</h3>
   <p><strong>Provisioning</strong> means setting someone up with everything they need to do their job. <strong>Deprovisioning</strong> is the reverse. In identity work, this whole cycle is called <strong>joiner, mover, leaver</strong>:</p>
@@ -332,7 +333,7 @@ const POSTS = [
     <li><strong>Mover:</strong> someone changes roles. They get the new access they need, and the old access gets removed.</li>
     <li><strong>Leaver:</strong> someone leaves. Their account is disabled, their sessions are signed out, and their access is removed the same day.</li>
   </ul>
-  <p><strong>Why it matters:</strong> a slow joiner process means a new hire sits on day one with nothing to do. A slow leaver process is a security risk, because an old account that still works is an open door. The mover step is the one people forget most, and it's how employees end up with years of access they no longer need.</p>
+  <p><strong>Why it matters:</strong> a slow joiner process means a new hire sits on day one with nothing to do. <mark>A slow leaver process is a security risk, because an old account that still works is an open door.</mark> The mover step is the one people forget most, and it's how employees end up with years of access they no longer need.</p>
 
   <h3>4. Security groups and permissions</h3>
   <p>Instead of giving access to people one at a time, companies give access to <strong>security groups</strong>, then put people in the groups. At Northwind Supply, it might look like this:</p>
@@ -342,13 +343,13 @@ const POSTS = [
     <li>If Jordan moves to Marketing, Jordan is removed from that group and added to the Marketing one.</li>
   </ul>
   <div class="diagram"><pre class="tree">Add-ADGroupMember -Identity "SG-Sales-Share" -Members "jellis"</pre></div>
-  <p>This is <strong>role-based access control (RBAC)</strong>. It ties straight to the <strong>principle of least privilege</strong>: give people only the access their job needs, and nothing extra.</p>
+  <p>This is <strong>role-based access control (RBAC)</strong>. It ties straight to the <strong>principle of least privilege</strong>: <mark>give people only the access their job needs, and nothing extra</mark>.</p>
   <p><strong>Why it matters:</strong> groups make access easy to grant, easy to remove, and easy to review. If someone asks "who can open the Finance folder?", the answer is one group list, not a hunt through hundreds of folders.</p>
 
   <h3>5. Password administration</h3>
   <p>Password resets and account lockouts are some of the most common IT requests. They look simple, but each one is a security moment.</p>
   <ul>
-    <li><strong>Verify identity first:</strong> before resetting anything, confirm the person is really who they say they are. Attackers call help desks pretending to be employees.</li>
+    <li><strong>Verify identity first:</strong> <mark>before resetting anything, confirm the person is really who they say they are</mark>. Attackers call help desks pretending to be employees.</li>
     <li><strong>Locked out vs. wrong password:</strong> a locked account usually means too many failed tries. That can be a user who forgot, an old password saved on their phone, or someone guessing.</li>
     <li><strong>Temporary passwords:</strong> set one that must be changed at next sign-in, so IT never knows the user's real password.</li>
     <li><strong>MFA:</strong> multi-factor authentication means a stolen password alone isn't enough to get in.</li>
@@ -370,7 +371,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
   </ul>
   <p>Monitoring backups means reading the job results every day. A job ends as <strong>Success</strong>, <strong>Warning</strong> or <strong>Failed</strong>. When one fails, the logs tell you why. In general, common causes include a storage location that ran out of space, saved credentials that expired, a machine that was offline, or a network problem during the backup window.</p>
   <p>I'm learning Veeam Backup &amp; Replication now, including how to look into a failed backup job: open the job's results, read the log for the error, and match it to a likely cause like the ones above.</p>
-  <p><strong>Why it matters:</strong> a backup you never checked is a guess. A backup only counts if you can restore from it, which is why testing restores is part of the job too.</p>
+  <p><strong>Why it matters:</strong> a backup you never checked is a guess. <mark>A backup only counts if you can restore from it</mark>, which is why testing restores is part of the job too.</p>
 
   <h3>7. Workstation provisioning</h3>
   <p>Workstation provisioning is getting a computer ready for an employee. For a new hire at Northwind Supply, the steps might look like this:</p>
@@ -379,7 +380,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li>Install Windows updates.</li>
     <li>Join it to the domain so the company account works and policies apply.</li>
     <li>Install the apps the role needs, like Microsoft 365 apps and security software.</li>
-    <li>Turn on disk encryption, like BitLocker, so a lost laptop doesn't mean lost data.</li>
+    <li>Turn on disk encryption, like BitLocker, <mark>so a lost laptop doesn't mean lost data</mark>.</li>
     <li>Have the user sign in, then check that email, Teams and shared folders all open.</li>
   </ol>
   <p>Many companies also use tools like Microsoft Intune to set up and manage computers automatically, even when they're shipped straight to a remote worker.</p>
@@ -397,7 +398,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
   <p>Two Windows commands I'm learning, which admins use to check these basics:</p>
   <div class="diagram"><pre class="tree">ipconfig /all              (shows the IP address, gateway, DNS server and DHCP lease)
 nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
-  <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
+  <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. <mark>If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine.</mark> That's why so many IT problems turn out to be DNS.</p>
 
   <h3>9. Endpoint detection and audit logs</h3>
   <p>An <strong>endpoint</strong> is any device people use to work, like a laptop, desktop or phone. <strong>Endpoint detection and response (EDR)</strong> tools run on those devices and watch for anything unusual, like a strange program starting or files changing in a way they shouldn't. When they see something, they raise an alert.</p>
@@ -410,7 +411,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
   </ul>
   <p>Windows records sign-ins in its Security log with event numbers. Three I'm learning are <code>4624</code> (a sign-in worked), <code>4625</code> (a sign-in failed) and <code>4740</code> (an account was locked out). Here is a study example of how an admin could pull the latest failed sign-ins with PowerShell:</p>
   <div class="diagram"><pre class="tree">Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20</pre></div>
-  <p><strong>Why it matters:</strong> logs are the evidence. Without them, you're guessing about what happened. This is where IT support and security overlap the most.</p>
+  <p><strong>Why it matters:</strong> <mark>logs are the evidence</mark>. Without them, you're guessing about what happened. This is where IT support and security overlap the most.</p>
 
   <h3>10. SFTP (secure file transfer)</h3>
   <p>Companies often need to get files to the right people, inside or outside the company. <strong>SFTP</strong> (SSH File Transfer Protocol) is a safe way to do that.</p>
@@ -421,7 +422,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
   </ul>
   <p>At Northwind Supply, a partner might get its own SFTP account and one folder. Northwind drops a monthly report there, and only that partner can pick it up.</p>
   <p>I've learned how SFTP works and how it's used to access files and send them only to the people who are meant to get them.</p>
-  <p><strong>Why it matters:</strong> email is a risky way to send sensitive files. SFTP keeps files encrypted and limits who can reach them, which is least privilege again.</p>
+  <p><strong>Why it matters:</strong> email is a risky way to send sensitive files. <mark>SFTP keeps files encrypted and limits who can reach them</mark>, which is least privilege again.</p>
 
   <h3>How the pieces fit together</h3>
   <p>Here is one new hire at Northwind Supply, start to finish:</p>
@@ -434,14 +435,14 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li>Jordan signs in with a temporary <strong>password</strong> and sets up MFA.</li>
     <li>Jordan's files are now covered by the company's <strong>backups</strong>.</li>
   </ol>
-  <p>Seeing it as one flow helped me more than learning each tool on its own. Every piece depends on the one before it.</p>
+  <p>Seeing it as one flow helped me more than learning each tool on its own. <mark>Every piece depends on the one before it.</mark></p>
 
   <h3>What I've learned so far</h3>
   <ul>
     <li><strong>Identity is the center of everything.</strong> Accounts, groups and passwords decide who can reach what. That's why I'm drawn to identity and access management.</li>
     <li><strong>Small details have big effects.</strong> An account in the wrong OU, a missing group or a wrong DNS setting can stop someone from working.</li>
     <li><strong>Security is part of routine work.</strong> Verifying identity before a reset, removing old access and checking backups are security tasks, even when they feel like support tasks.</li>
-    <li><strong>Write it down.</strong> I'm still learning, and I'm documenting this journey as I go. I made my own PDF guides with the steps for each process, so I can go back to them if I forget something. Clear notes help the next person too.</li>
+    <li><strong>Write it down.</strong> I'm still learning, and I'm documenting this journey as I go. <mark>I made my own PDF guides with the steps for each process</mark>, so I can go back to them if I forget something. Clear notes help the next person too.</li>
     <li><strong>Ask questions.</strong> I came into IT with no background, so I ask a lot of questions, and I write down the answers so I can come back to them. I'm thankful my director is patient and understanding at this stage of my career. I'm always looking to understand more and grow my knowledge, so I can be a better asset to the company.</li>
   </ul>
 
