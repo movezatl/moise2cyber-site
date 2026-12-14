@@ -278,7 +278,7 @@ const POSTS = [
     title: "My Journey Into Systems Administration: Understanding Corporate IT Infrastructure",
     date: '2026-12-13',
     tag: 'Systems admin',
-    summary: "I'm in a Junior System Admin / IT Support Engineer role, and I'm learning how a company's IT really runs. Here is what I'm learning about Microsoft 365, Active Directory, provisioning, permissions, passwords, backups, workstations and networking, explained with a made-up company.",
+    summary: "I'm in a Junior System Admin / IT Support Engineer role, and I'm learning how a company's IT really runs. Here is what I'm learning about Microsoft 365, Active Directory, provisioning, permissions, passwords, backups, workstations, networking, endpoint detection, audit logs and SFTP, explained with a made-up company.",
     body: `
   <p>Studying for Security+ taught me how systems should be protected. Working in IT is teaching me how those systems actually run day to day. Right now I'm in a Junior System Admin / IT Support Engineer role, and I'm working toward a full Systems Administrator career.</p>
   <p>This post is my notes on the core pieces of corporate IT I'm learning. I want to explain each one in plain words, show why it matters to a business, and show how the pieces connect to each other.</p>
@@ -293,7 +293,7 @@ const POSTS = [
     <li><strong>Protection:</strong> backups, permissions and account security.</li>
     <li><strong>Support:</strong> fixing problems and writing down what was done.</li>
   </ul>
-  <p>The eight areas below all fit into those buckets.</p>
+  <p>The ten areas below all fit into those buckets.</p>
 
   <h3>1. Microsoft 365 administration</h3>
   <p>Microsoft 365 is the set of cloud tools many companies run on: Outlook email, Teams, OneDrive, SharePoint and the Office apps. A company's Microsoft 365 setup is called a <strong>tenant</strong>. Admins manage it from the Microsoft 365 admin center, and user identities live in <strong>Microsoft Entra ID</strong> (formerly Azure Active Directory).</p>
@@ -369,6 +369,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li><strong>The 3-2-1 rule:</strong> keep 3 copies of data, on 2 kinds of storage, with 1 copy offsite.</li>
   </ul>
   <p>Monitoring backups means reading the job results every day. A job ends as <strong>Success</strong>, <strong>Warning</strong> or <strong>Failed</strong>. When one fails, the logs tell you why. In general, common causes include a storage location that ran out of space, saved credentials that expired, a machine that was offline, or a network problem during the backup window.</p>
+  <p>I'm learning Veeam Backup &amp; Replication now, including how to look into a failed backup job: open the job's results, read the log for the error, and match it to a likely cause like the ones above.</p>
   <p><strong>Why it matters:</strong> a backup you never checked is a guess. A backup only counts if you can restore from it, which is why testing restores is part of the job too.</p>
 
   <h3>7. Workstation provisioning</h3>
@@ -385,7 +386,7 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
   <p><strong>Why it matters:</strong> a well-prepared computer means a new hire is working on day one. It also means every computer starts out secure and the same, which makes problems easier to fix later.</p>
 
   <h3>8. Networking fundamentals</h3>
-  <p>None of the above works unless computers can find and talk to each other. These are the basics I'm studying now as I work through Network+.</p>
+  <p>None of the above works unless computers can find and talk to each other. These are the basics I'm studying now. I'm actively working on Network+, and my exam is set for early 2027.</p>
   <ul>
     <li><strong>IP address:</strong> a computer's address on the network, like <code>192.168.10.25</code>.</li>
     <li><strong>Dynamic IP:</strong> handed out automatically and can change. Most laptops and phones use this.</li>
@@ -397,6 +398,30 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
   <div class="diagram"><pre class="tree">ipconfig /all              (shows the IP address, gateway, DNS server and DHCP lease)
 nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
   <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine. That's why so many IT problems turn out to be DNS.</p>
+
+  <h3>9. Endpoint detection and audit logs</h3>
+  <p>An <strong>endpoint</strong> is any device people use to work, like a laptop, desktop or phone. <strong>Endpoint detection and response (EDR)</strong> tools run on those devices and watch for anything unusual, like a strange program starting or files changing in a way they shouldn't. When they see something, they raise an alert.</p>
+  <p>An alert tells you <em>something</em> happened. <strong>Audit logs</strong> help you find out <em>what</em> happened. They are records of who did what and when: who signed in, from which device, what changed, and what failed.</p>
+  <p>At Northwind Supply, an investigation might go like this:</p>
+  <ul>
+    <li>An alert says laptop <code>NW-LT-0142</code> had many failed sign-ins in a few minutes.</li>
+    <li>The audit logs show which account was tried, at what times, and whether any sign-in worked.</li>
+    <li>If every try failed and the account locked, it may be a user with an old saved password. If one try worked after many failures, it may be an attacker who guessed right, and it goes to the security team right away.</li>
+  </ul>
+  <p>Windows records sign-ins in its Security log with event numbers. Three I'm learning are <code>4624</code> (a sign-in worked), <code>4625</code> (a sign-in failed) and <code>4740</code> (an account was locked out). Here is a study example of how an admin could pull the latest failed sign-ins with PowerShell:</p>
+  <div class="diagram"><pre class="tree">Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20</pre></div>
+  <p><strong>Why it matters:</strong> logs are the evidence. Without them, you're guessing about what happened. This is where IT support and security overlap the most.</p>
+
+  <h3>10. SFTP (secure file transfer)</h3>
+  <p>Companies often need to get files to the right people, inside or outside the company. <strong>SFTP</strong> (SSH File Transfer Protocol) is a safe way to do that.</p>
+  <ul>
+    <li><strong>Encrypted:</strong> files and passwords are scrambled while they travel, so nobody in the middle can read them. Older FTP sends everything as plain text.</li>
+    <li><strong>Accounts and folders:</strong> each person or partner signs in with their own account and only sees the folders they're allowed to see.</li>
+    <li><strong>Port 22:</strong> SFTP runs over SSH, which uses port 22. Plain FTP uses port 21.</li>
+  </ul>
+  <p>At Northwind Supply, a partner might get its own SFTP account and one folder. Northwind drops a monthly report there, and only that partner can pick it up.</p>
+  <p>I've learned how SFTP works and how it's used to access files and send them only to the people who are meant to get them.</p>
+  <p><strong>Why it matters:</strong> email is a risky way to send sensitive files. SFTP keeps files encrypted and limits who can reach them, which is least privilege again.</p>
 
   <h3>How the pieces fit together</h3>
   <p>Here is one new hire at Northwind Supply, start to finish:</p>
@@ -416,7 +441,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li><strong>Identity is the center of everything.</strong> Accounts, groups and passwords decide who can reach what. That's why I'm drawn to identity and access management.</li>
     <li><strong>Small details have big effects.</strong> An account in the wrong OU, a missing group or a wrong DNS setting can stop someone from working.</li>
     <li><strong>Security is part of routine work.</strong> Verifying identity before a reset, removing old access and checking backups are security tasks, even when they feel like support tasks.</li>
-    <li><strong>Write it down.</strong> Notes and clear records help the next person, and they help me remember what I learned.</li>
+    <li><strong>Write it down.</strong> I'm still learning, and I'm documenting this journey as I go. I made my own PDF guides with the steps for each process, so I can go back to them if I forget something. Clear notes help the next person too.</li>
     <li><strong>Ask questions.</strong> I came into IT with no background. Asking why something is set up a certain way helps me learn faster.</li>
   </ul>
 
@@ -425,9 +450,10 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li><strong>PowerShell:</strong> I'm just getting started. My goal is to go from reading commands like the ones in this post, to running them in a lab, to writing scripts that handle repeat work like onboarding and access reviews.</li>
     <li><strong>Microsoft Entra ID and hybrid identity:</strong> how on-premises AD and the cloud stay in sync, plus conditional access.</li>
     <li><strong>Group Policy:</strong> learning how policies are built, applied and troubleshot.</li>
-    <li><strong>Backup and recovery:</strong> learning to read backup logs and to understand a restore from start to finish.</li>
-    <li><strong>Networking:</strong> continuing Network+ and learning how to trace DHCP and DNS problems step by step.</li>
+    <li><strong>Backup and recovery:</strong> learning Veeam, how to investigate failed backup jobs, and how a restore works from start to finish.</li>
+    <li><strong>Networking:</strong> actively working on Network+ (exam set for early 2027) and learning how to trace DHCP and DNS problems step by step.</li>
     <li><strong>Device management:</strong> learning how tools like Intune automate workstation setup.</li>
+    <li><strong>Endpoint detection and audit logs:</strong> learning how to read alerts and logs to work out what happened on a device or account.</li>
   </ul>
   <p>I'm also building my own <a href="https://github.com/movezatl/ad-iam-homelab" target="_blank" rel="noopener noreferrer">Active Directory home lab</a>, which I document on GitHub. It gives me a safe place to practice these skills.</p>
 
@@ -1464,10 +1490,12 @@ POSTS.sort((a, b) => b.date.localeCompare(a.date));
 const ROADMAP = [
   { title: 'CompTIA Security+ (SY0-701)', status: 'done', when: 'Earned fall 2026',
     text: 'Passed the exam. This was the first credential and the foundation for everything after it.' },
+  { title: 'CompTIA Network+', status: 'progress', when: 'Exam set for early 2027',
+    text: 'Actively working on Network+ now. It teaches how networks connect and how devices talk to each other, which sits under everything in security.' },
   { title: 'My IT Institute classes', status: 'progress', when: 'Finishes January 2027',
     text: 'The program covers A+, Network+, Security+ (passed), and CySA+. It fills in the hardware, networking, and troubleshooting basics that sit under security work.' },
-  { title: 'Ethical hacking classes', status: 'progress', when: 'Currently in class',
-    text: 'I am currently taking an ethical hacking class, which goes hand in hand with my Kali Linux lab.' },
+  { title: 'Ethical hacking classes', status: 'postponed', when: 'Class postponed',
+    text: 'I have postponed my ethical hacking class for now. It still goes hand in hand with my Kali Linux lab, and I plan to come back to it.' },
   { title: 'Python on TryHackMe', status: 'planned', when: 'Starts November 5',
     text: 'Learning Python through TryHackMe, alongside the VM projects.' },
   { title: 'Home lab', status: 'progress', when: 'November 2026',
@@ -1480,7 +1508,7 @@ const ROADMAP = [
     text: 'Apply for IAM analyst and IAM engineer roles. The long-term goal is Principal or Senior IAM Engineer in about 1 to 2 years, maybe sooner. At this beginning stage I am looking for IAM analyst roles, and I am open to every opportunity.' }
 ];
 
-const STATUS_LABEL = { done: 'Done', progress: 'In progress', planned: 'Planned' };
+const STATUS_LABEL = { done: 'Done', progress: 'In progress', planned: 'Planned', postponed: 'Postponed' };
 
 /* ------------------------------------------------------------------
    HELPERS
@@ -1600,7 +1628,7 @@ function aboutView() {
     <div class="prose">
       <p>Hello, my name is Moise Bertrand, and I'm from Miami, FL. I studied Allied Health at Florida A&amp;M University and graduated in 2020. I'm an entrepreneur at heart. During college I orchestrated the creation of a website called NaviNeeds, an online marketplace that did well and was featured in Tallahassee coverage of upcoming apps and in the school paper. I directed a team of 3 and launched it with no technical experience, using Google and asking questions. We worked in tools like Asana, OneDrive, Word, PowerPoint, Teams, and Slack, with Typeform integrations. I provided SOWs, SLAs, AUPs, ACLs, and policies for both management and end users, and I used risk assessments and feedback loops from students to figure out the impact of changes. Since then I've started a streetwear brand, hosted the Road2Billions podcast, and worked in real estate development and investing.</p>
       <p>Fun fact: I speak Haitian Creole as a second language, and a bit of French too, though not fully, lol. I love being able to connect with people in more than one language, and it's something I'm happy to bring to any team.</p>
-      <p>Now I'm moving into cybersecurity. I started on August 30, 2026, and I passed CompTIA Security+ on November 2, with no tech background. My goal is to become an IAM engineer, and at this beginning stage I'm looking for IAM analyst roles. I'm open to every opportunity. I'm taking classes at My IT Institute (finishing in January 2027) covering A+, Network+, Security+, and CySA+, and I'm currently in an ethical hacking class. I'm also learning Microsoft Entra ID and more, learning from mentors, and building home labs with Active Directory and Kali Linux.</p>
+      <p>Now I'm moving into cybersecurity. I started on August 30, 2026, and I passed CompTIA Security+ on November 2, with no tech background. My goal is to become an IAM engineer, and at this beginning stage I'm looking for IAM analyst roles. I'm open to every opportunity. I'm taking classes at My IT Institute (finishing in January 2027) covering A+, Network+, Security+, and CySA+. I'm actively working on Network+, with the exam set for early 2027, and I've postponed my ethical hacking class. I'm also learning Microsoft Entra ID and more, learning from mentors, and building home labs with Active Directory and Kali Linux.</p>
       <p><strong>How I work:</strong> I am success-driven and goal-oriented, I pay close attention to detail, and I don't waste time asking questions when I need an answer. I like to reverse engineer problems, and my brain has always worked this way: see the problem, break it down, fix it, and document it so it can be enhanced or reused later.</p>
       <p><strong>What it taught me:</strong> NaviNeeds taught me about RBAC, MFA, and authentication, along with storage and a help desk role. Between that and my real estate and healthcare work, I learned customer service, empathy, business, and tech support. I know how it feels to be on the other side of the ticket, and that makes me better at helping people.</p>
       <p><strong>My background:</strong> my background is in real estate operations, and I primarily handled the tech side of tenant onboarding, along with data safety and privacy. I worked with HUD housing and Veterans Affairs, where protecting people's personal information was part of the job. In undergrad I also gained healthcare experience as a home nursing assistant for hospice. At the same time, I worked as a support device specialist for the residents' devices, protecting them from eavesdroppers and unauthorized access with a password first and then a biometric face scan. Looking back, that was multifactor authentication in real life, years before I studied it for Security+.</p>
