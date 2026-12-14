@@ -317,13 +317,6 @@ const POSTS = [
     <li><strong>Domain join:</strong> connecting a computer to the domain so employees can sign in with their company account and the computer follows company policy.</li>
     <li><strong>Group Policy:</strong> rules pushed from AD to users and computers, like password rules or screen lock timers.</li>
   </ul>
-  <p>Here is how an admin could create a user with PowerShell at the made-up company. The commands in this post are study examples of how admins do these tasks. I'm still learning them and haven't run them myself yet.</p>
-  <div class="diagram"><pre class="tree">New-ADUser -Name "Jordan Ellis" -SamAccountName "jellis" \`
-  -UserPrincipalName "jellis@northwind.local" \`
-  -Path "OU=Sales,OU=Staff,DC=northwind,DC=local" \`
-  -AccountPassword (Read-Host -AsSecureString "Temporary password") \`
-  -ChangePasswordAtLogon $true -Enabled $true</pre></div>
-  <p>The <code>-Path</code> part puts Jordan in the Sales OU, and <code>-ChangePasswordAtLogon</code> makes sure only Jordan knows the final password.</p>
   <p><strong>Why it matters:</strong> <mark>AD is the source of truth for "who is this person and what can they do."</mark> If it's messy, access gets messy too.</p>
 
   <h3>3. User provisioning</h3>
@@ -342,7 +335,6 @@ const POSTS = [
     <li>Jordan joins Sales, so Jordan is added to <code>SG-Sales-Share</code>.</li>
     <li>If Jordan moves to Marketing, Jordan is removed from that group and added to the Marketing one.</li>
   </ul>
-  <div class="diagram"><pre class="tree">Add-ADGroupMember -Identity "SG-Sales-Share" -Members "jellis"</pre></div>
   <p>This is <strong>role-based access control (RBAC)</strong>. It ties straight to the <strong>principle of least privilege</strong>: <mark>give people only the access their job needs, and nothing extra</mark>.</p>
   <p><strong>Why it matters:</strong> groups make access easy to grant, easy to remove, and easy to review. If someone asks "who can open the Finance folder?", the answer is one group list, not a hunt through hundreds of folders.</p>
 
@@ -354,9 +346,6 @@ const POSTS = [
     <li><strong>Temporary passwords:</strong> set one that must be changed at next sign-in, so IT never knows the user's real password.</li>
     <li><strong>MFA:</strong> multi-factor authentication means a stolen password alone isn't enough to get in.</li>
   </ul>
-  <div class="diagram"><pre class="tree">Unlock-ADAccount -Identity "jellis"
-Set-ADAccountPassword -Identity "jellis" -Reset -NewPassword (Read-Host -AsSecureString "Temporary password")
-Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
   <p><strong>Why it matters:</strong> this is where IT support and security meet. <strong>Authentication</strong> is proving who you are. <strong>Authorization</strong> is what you're allowed to do once you're in. A password reset touches the first one, and groups control the second.</p>
 
   <h3>6. Backup administration</h3>
@@ -395,9 +384,6 @@ Set-ADUser -Identity "jellis" -ChangePasswordAtLogon $true</pre></div>
     <li><strong>DHCP:</strong> the service that hands out dynamic IP addresses. It gives each device an address for a set time called a <strong>lease</strong>, plus the gateway and DNS server to use. The exchange goes Discover, Offer, Request, Acknowledge (DORA).</li>
     <li><strong>DNS:</strong> the network's phone book. It turns names like <code>fileserver.northwind.local</code> into IP addresses.</li>
   </ul>
-  <p>Two Windows commands I'm learning, which admins use to check these basics:</p>
-  <div class="diagram"><pre class="tree">ipconfig /all              (shows the IP address, gateway, DNS server and DHCP lease)
-nslookup fileserver.northwind.local   (asks DNS what address a name points to)</pre></div>
   <p><strong>How it connects:</strong> this is where everything tied together for me. To join a computer to a domain, the computer has to find a domain controller, and it finds it through DNS. <mark>If the computer is pointed at the wrong DNS server, the domain join fails, even though the internet works fine.</mark> That's why so many IT problems turn out to be DNS.</p>
 
   <h3>9. Endpoint detection and audit logs</h3>
@@ -409,8 +395,7 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
     <li>The audit logs show which account was tried, at what times, and whether any sign-in worked.</li>
     <li>If every try failed and the account locked, it may be a user with an old saved password. If one try worked after many failures, it may be an attacker who guessed right, and it goes to the security team right away.</li>
   </ul>
-  <p>Windows records sign-ins in its Security log with event numbers. Three I'm learning are <code>4624</code> (a sign-in worked), <code>4625</code> (a sign-in failed) and <code>4740</code> (an account was locked out). Here is a study example of how an admin could pull the latest failed sign-ins with PowerShell:</p>
-  <div class="diagram"><pre class="tree">Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20</pre></div>
+  <p>Windows records sign-ins in its Security log with event numbers. Three I'm learning are <code>4624</code> (a sign-in worked), <code>4625</code> (a sign-in failed) and <code>4740</code> (an account was locked out).</p>
   <p><strong>Why it matters:</strong> <mark>logs are the evidence</mark>. Without them, you're guessing about what happened. This is where IT support and security overlap the most.</p>
 
   <h3>10. SFTP (secure file transfer)</h3>
@@ -448,7 +433,6 @@ nslookup fileserver.northwind.local   (asks DNS what address a name points to)</
 
   <h3>Skills I'm still building</h3>
   <ul>
-    <li><strong>PowerShell:</strong> I'm just getting started. My goal is to go from reading commands like the ones in this post, to running them in a lab, to writing scripts that handle repeat work like onboarding and access reviews.</li>
     <li><strong>Microsoft Entra ID and hybrid identity:</strong> how on-premises AD and the cloud stay in sync, plus conditional access.</li>
     <li><strong>Group Policy:</strong> learning how policies are built, applied and troubleshot.</li>
     <li><strong>Backup and recovery:</strong> learning Veeam, how to investigate failed backup jobs, and how a restore works from start to finish.</li>
