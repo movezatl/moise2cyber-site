@@ -1273,7 +1273,7 @@ const POSTS = [
     title: 'I passed Security+',
     date: '2026-11-02',
     tag: 'Security+',
-    summary: "I passed the CompTIA Security+ (SY0-701) exam on November 2, 2026, with no tech background. I studied with Jason Dion's videos, about 10 short quizzes, the CompTIA app, and the 90-minute Dion practice exams, scoring around 75 to 85%. This post covers how I studied and what I learned. It also lays out what's next: Python on TryHackMe, home labs, my IT class, and the IAM path toward a senior role.",
+    summary: "I passed the CompTIA Security+ (SY0-701) exam on November 2, 2026, with no tech background. I studied with Jason Dion's videos, about 10 short quizzes, the CompTIA app, and the 90-minute Dion practice exams, scoring around 75 to 85%. This post covers how I studied and what I learned. It also lays out what's next: Python, home labs, my IT class, and the IAM path toward a senior role.",
     body: `
       <p>I passed Security+.</p>
       <p>I took the CompTIA Security+ (SY0-701) exam on November 2, 2026, and I passed. When I started I had a degree in Allied Health and no IT background at all. I did all of this with no tech background, and I want that said plainly because it's the part I'm proudest of.</p>
@@ -1285,9 +1285,9 @@ const POSTS = [
       <p>I covered all five domains: general security concepts, threats and mitigations, security architecture, security operations, and program management and oversight. The parts that stuck most were identity and access management (authentication, authorization, federation, least privilege), cryptography and PKI, incident response, and risk management.</p>
       <p>Overall, I like Security+. It gave me a real base to build on, and I could see how each piece connects to the identity work I want to do.</p>
       <h3>What's next</h3>
-      <p>On the 5th I start learning Python on TryHackMe. I'll do that while I finish up some VM projects: Active Directory OUs and groups with security permissions.</p>
+      <p>On the 5th I start learning Python. I'll do that while I finish up some VM projects: Active Directory OUs and groups with security permissions.</p>
       <p>My mentors recommended building home labs. Over the next few weeks I'll be running VMs on my Intel Mac for Active Directory projects, Kali Linux, and a few other things. Each one gets a write-up here, including whatever breaks.</p>
-      <p>I'm also taking classes at My IT Institute. The program covers A+, Network+, Security+ (which I passed), and CySA+, and I finish in January 2027. At the end of this month I'll also start classes on ethical hacking.</p>
+      <p>I'm also taking classes at My IT Institute. The program covers A+, Network+, Security+ (which I passed), and CySA+, and I finish in January 2027.</p>
       <p>And I'm still studying identity and access management. That's the last piece, and it's the direction I'm headed. The long-term goal is Principal or Senior IAM Engineer, in about 1 to 2 years from now, maybe sooner. The path I've mapped out is IAM analyst, then IAM engineer, then senior and principal, starting with Active Directory and Microsoft Entra ID, then Okta and PowerShell, and I'm learning more beyond that as I go.</p>
     `
   },
@@ -1296,12 +1296,11 @@ const POSTS = [
     title: 'Starting my classes at My IT Institute',
     date: '2026-10-26',
     tag: 'Study log',
-    summary: "This week I started taking classes at My IT Institute. They come with an ebook and hands-on labs, and I finish in January 2027. I came into IT with no background, and Security+ didn't really show me what's inside the machines. The program covers A+, Network+, Security+, and CySA+. I also start ethical hacking classes at the end of this month.",
+    summary: "This week I started taking classes at My IT Institute. They come with an ebook and hands-on labs, and I finish in January 2027. I came into IT with no background, and Security+ didn't really show me what's inside the machines. The program covers A+, Network+, Security+, and CySA+.",
     body: `
       <p>This week I started my classes at My IT Institute. They come with an ebook and hands-on labs, and I finish in January 2027.</p>
       <p>The program covers A+, Network+, Security+, and CySA+. I already passed Security+, so I'm working through the rest.</p>
       <p>I came into IT with no background, and Security+ tells you how attacks and defenses work but not really what's inside the machines. These classes are supposed to fill that in: hardware, networking, troubleshooting.</p>
-      <p>At the end of the month I'll also start classes on ethical hacking, which fits well with the Kali Linux lab I'm building.</p>
       <p>My days are split now. Mornings are identity and access management and lab work. Evenings are class review.</p>
     `
   },
@@ -1480,10 +1479,8 @@ const ROADMAP = [
     text: 'Actively working on Network+ now. It teaches how networks connect and how devices talk to each other, which sits under everything in security.' },
   { title: 'My IT Institute classes', status: 'progress', when: 'Finishes January 2027',
     text: 'The program covers A+, Network+, Security+ (passed), and CySA+. It fills in the hardware, networking, and troubleshooting basics that sit under security work.' },
-  { title: 'Ethical hacking classes', status: 'postponed', when: 'Class postponed',
-    text: 'I have postponed my ethical hacking class for now. It still goes hand in hand with my Kali Linux lab, and I plan to come back to it.' },
-  { title: 'Python on TryHackMe', status: 'postponed', when: '',
-    text: 'I have postponed learning Python on TryHackMe for now, and I plan to come back to it.' },
+  { title: 'Python', status: 'postponed', when: '',
+    text: 'I have postponed learning Python for now, and I plan to come back to it.' },
   { title: 'Home lab', status: 'progress', when: 'November 2026',
     text: 'My mentors recommended it. Over the next few weeks I will run virtual machines on my Intel Mac for Active Directory projects (OUs, groups, and security permissions), Kali Linux, and more, using free virtualization tools.' },
   { title: 'Portfolio projects', status: 'progress', when: 'Ongoing, posted here on moise2cyber.com',
@@ -1614,7 +1611,7 @@ function aboutView() {
     <div class="prose">
       <p>Hello, my name is Moise Bertrand, and I'm from Miami, FL. I studied Allied Health at Florida A&amp;M University and graduated in 2020. I'm an entrepreneur at heart. During college I orchestrated the creation of a website called NaviNeeds, an online marketplace that did well and was featured in Tallahassee coverage of upcoming apps and in the school paper. I directed a team of 3 and launched it with no technical experience, using Google and asking questions. We worked in tools like Asana, OneDrive, Word, PowerPoint, Teams, and Slack, with Typeform integrations. I provided SOWs, SLAs, AUPs, ACLs, and policies for both management and end users, and I used risk assessments and feedback loops from students to figure out the impact of changes. Since then I've started a streetwear brand, hosted the Road2Billions podcast, and worked in real estate development and investing.</p>
       <p>Fun fact: I speak Haitian Creole as a second language, and a bit of French too, though not fully, lol. I love being able to connect with people in more than one language, and it's something I'm happy to bring to any team.</p>
-      <p>Now I'm moving into cybersecurity. I started on August 30, 2026, and I passed CompTIA Security+ on November 2, with no tech background. My goal is to become an IAM engineer, and at this beginning stage I'm looking for IAM analyst roles. I'm open to every opportunity. I'm taking classes at My IT Institute (finishing in January 2027) covering A+, Network+, Security+, and CySA+. I'm actively working on Network+, with the exam set for early 2027, and I've postponed my ethical hacking class. I'm also learning Microsoft Entra ID and more, learning from mentors, and building home labs with Active Directory and Kali Linux.</p>
+      <p>Now I'm moving into cybersecurity. I started on August 30, 2026, and I passed CompTIA Security+ on November 2, with no tech background. My goal is to become an IAM engineer, and at this beginning stage I'm looking for IAM analyst roles. I'm open to every opportunity. I'm taking classes at My IT Institute (finishing in January 2027) covering A+, Network+, Security+, and CySA+. I'm actively working on Network+, with the exam set for early 2027. I'm also learning Microsoft Entra ID and more, learning from mentors, and building home labs with Active Directory and Kali Linux.</p>
       <p><strong>How I work:</strong> I am success-driven and goal-oriented, I pay close attention to detail, and I don't waste time asking questions when I need an answer. I like to reverse engineer problems, and my brain has always worked this way: see the problem, break it down, fix it, and document it so it can be enhanced or reused later.</p>
       <p><strong>What it taught me:</strong> NaviNeeds taught me about RBAC, MFA, and authentication, along with storage and a help desk role. Between that and my real estate and healthcare work, I learned customer service, empathy, business, and tech support. I know how it feels to be on the other side of the ticket, and that makes me better at helping people.</p>
       <p><strong>My background:</strong> my background is in real estate operations, and I primarily handled the tech side of tenant onboarding, along with data safety and privacy. I worked with HUD housing and Veterans Affairs, where protecting people's personal information was part of the job. In undergrad I also gained healthcare experience as a home nursing assistant for hospice. At the same time, I worked as a support device specialist for the residents' devices, protecting them from eavesdroppers and unauthorized access with a password first and then a biometric face scan. Looking back, that was multifactor authentication in real life, years before I studied it for Security+.</p>
