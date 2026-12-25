@@ -275,6 +275,45 @@ footer{border-top:3px solid transparent;border-image:var(--grad) 1;padding:1.5re
 ------------------------------------------------------------------- */
 const POSTS = [
   {
+    slug: 'security-training-deck',
+    title: "I Built a Security Training Deck for My Director",
+    date: '2026-12-24',
+    tag: 'Project',
+    summary: "As an IT Support Engineer and Junior Systems Administrator, I created a security training PowerPoint for my director to help tighten our security and infrastructure. Here is a mock version of that deck: a step-by-step baseline anyone can use to show why security matters in tech.",
+    body: `
+  <p>In my role as an IT Support Engineer and Junior Systems Administrator, I created a security training PowerPoint for my director. The goal was simple: <mark>make sure we keep tightening our security and our infrastructure</mark>, and give everyone an easy way to understand why it matters.</p>
+  <p><strong>Please note:</strong> the deck below is <mark>not the official deck</mark>. It is a mock version that I rebuilt for this blog. It is for example purposes only, and it is meant to be a baseline for any security training. Anyone can use it as a starting point for their own team.</p>
+  <h3>Why I made it</h3>
+  <p>Most security problems do not start with a hacker breaking through a wall. They start with a normal day: a fake email, a password used twice, a laptop that missed an update, or an old account nobody turned off. <mark>Tools help, but people who know the warning signs stop most problems early.</mark> A short, clear training deck is one of the cheapest and strongest security tools a company can have.</p>
+  <p>I built the deck step by step, so each slide teaches one idea, and each idea builds on the one before it. It starts with the big picture and ends with a daily checklist.</p>
+  <h3>The deck, slide by slide</h3>
+  <figure><img src="/images/security-training/slide-01.jpg" alt="Slide 1: title slide, Security Awareness and Infrastructure Training, marked as a mock deck for example only" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 1.</b> The title slide. It says right at the top that this is a mock deck, for example only.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-02.jpg" alt="Slide 2: why security matters in tech, with four cards: one click can open the door, data is valuable, downtime costs money, people are the first line" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 2.</b> Why security matters. Every company runs on computers, accounts and data, so a weak spot anywhere affects the whole business.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-03.jpg" alt="Slide 3: the CIA triad, a triangle for confidentiality, integrity and availability, with an example for each" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 3.</b> The CIA triad: confidentiality, integrity and availability. These are the three things security protects.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-04.jpg" alt="Slide 4: layers of defense shown as rings, from people on the outside to network, accounts, devices and data in the center" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 4.</b> Layers of defense. No single tool stops everything, so we stack layers. If one fails, the next one still protects the data.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-05.jpg" alt="Slide 5, step 1: protect every sign-in with MFA, something you know plus something you have equals access" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 1.</b> MFA on every sign-in. A password plus a phone approval, like a Duo push. <mark>Never approve a push you did not start.</mark></figcaption></figure>
+  <figure><img src="/images/security-training/slide-06.jpg" alt="Slide 6, step 2: least privilege, an employee joins a group that opens only the files that role needs, with regular access reviews" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 2.</b> Least privilege. People get access through groups, only for what their job needs, and access is reviewed on a schedule.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-07.jpg" alt="Slide 7, step 3: a made-up phishing email with four numbered red flags: strange sender, rush or fear, a link asking for a password, and an unexpected attachment" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 3.</b> Spot a phishing email. The example email is made up for training, and each number points to a warning sign.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-08.jpg" alt="Slide 8, step 4: the update cycle, update released, test, install, confirm, with five device safety tips" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 4.</b> Keep devices updated. Updates close security holes attackers already know about, and an asset list shows every device the company has.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-09.jpg" alt="Slide 9, step 5: the 3-2-1 backup rule, three copies, two types of storage, one copy off-site" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 5.</b> The 3-2-1 backup rule. <mark>A backup only counts if you can restore from it</mark>, so backups need to be checked.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-10.jpg" alt="Slide 10, step 6: onboarding and offboarding flows, with turning on MFA, disabling the account and a full laptop reset marked as key checkpoints" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 6.</b> Secure onboarding and offboarding. Yellow boxes are key checkpoints that should never be skipped.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-11.jpg" alt="Slide 11, step 7: report fast, notice, report, contain, fix, learn" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Step 7.</b> See something, report it fast. Reporting quickly is never a mistake.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-12.jpg" alt="Slide 12: an eight-item everyday security checklist" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 12.</b> The everyday checklist. Eight small habits that protect the whole company.</figcaption></figure>
+  <figure><img src="/images/security-training/slide-13.jpg" alt="Slide 13: closing slide, Security is everyone's job" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px" loading="lazy"><figcaption><b>Slide 13.</b> Security is everyone's job.</figcaption></figure>
+  <h3>Use it as your baseline</h3>
+  <p>You are welcome to download the mock deck and change it to fit your own team. Swap in your own examples, your own tools and your own reporting steps.</p>
+  <p><a href="/decks/Security-Training-Mock-Deck.pptx" target="_blank" rel="noopener">Download the mock deck (PowerPoint)</a> &nbsp;|&nbsp; <a href="/decks/Security-Training-Mock-Deck.pdf" target="_blank" rel="noopener">Open it as a PDF</a></p>
+  <h3>What I learned building it</h3>
+  <ul>
+    <li><strong>Keep it simple.</strong> One idea per slide is easier to remember than a wall of text.</li>
+    <li><strong>Show, don't just tell.</strong> A diagram of a fake email teaches more than a list of rules.</li>
+    <li><strong>Make reporting feel safe.</strong> People report faster when they know they will not get in trouble.</li>
+    <li><strong>Security is a habit, not a one-time project.</strong> Training works best when it is repeated and kept up to date.</li>
+  </ul>
+  <p>Building this deck helped me see how all the pieces I work with every day fit together: sign-ins, access, devices, backups and people. <mark>Strong security is not one big tool. It is many small habits, done every day.</mark></p>
+`
+  },
+  {
     slug: 'networking-basics-and-hands-on-it-work',
     title: "What I'm Learning About Networking, and What I've Been Doing Hands-On",
     date: '2026-12-24',
